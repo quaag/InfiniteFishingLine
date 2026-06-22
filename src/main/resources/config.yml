@@ -1,0 +1,19 @@
+# InfiniteFishingLine configuration
+
+# Master switch. If false, fishing rods behave exactly like vanilla.
+enabled: true
+
+# How far (in blocks) the fishing hook stays connected to the owner before it
+# retracts like vanilla. Vanilla breaks at 32 blocks; this raises it.
+# Default 200. Set to 0 for vanilla behaviour.
+max-line-distance-blocks: 200
+
+# Client entity tracking range (blocks) for the bobber. The server clamps this
+# to each player's view distance. NOTE: the vanilla CLIENT also refuses to draw
+# a fishing bobber/line past 64 blocks (hardcoded), which a server plugin cannot
+# change - so the LINE visually disappears at ~64 blocks even though the hook is
+# still physically connected up to max-line-distance-blocks.
+tracking-range-blocks: 256
+
+# Verbose logging to the server console (per-tick distance + removal stack trace).
+debug: false

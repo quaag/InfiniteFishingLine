@@ -1,0 +1,15 @@
+name: InfiniteFishingLine
+version: '${version}'
+main: com.infinitefishingline.InfiniteFishingLinePlugin
+api-version: '1.21'
+author: InfiniteFishingLine
+description: Prevents fishing hooks from auto-retracting when the player walks far away.
+commands:
+  ifl:
+    description: InfiniteFishingLine admin command
+    usage: /ifl <version|distance|reload|debug>
+    permission: infinitefishingline.admin
+permissions:
+  infinitefishingline.admin:
+    description: Allows using /ifl admin subcommands
+    default: op

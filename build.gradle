@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    // paperweight-userdev gives us Mojang-mapped NMS access at compile time.
+    // 2.0.0-beta.x is required for Paper 1.21.6+ (mache-based dev bundles).
+    id 'io.papermc.paperweight.userdev' version '2.0.0-beta.21'
+}
+
+group = 'com.infinitefishingline'
+version = '1.0.0'
+description = 'InfiniteFishingLine - keeps fishing hooks from auto-retracting on distance'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
+}
+
+dependencies {
+    // The dev bundle pulls in the Mojang-mapped server + Paper API.
+    paperweight.paperDevBundle('1.21.11-R0.1-SNAPSHOT')
+}
+
+tasks {
+    compileJava {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+
+    processResources {
+        filteringCharset = 'UTF-8'
+        def props = [version: project.version]
+        inputs.properties(props)
+        filesMatching('plugin.yml') {
+            expand(props)
+        }
+    }
+}
