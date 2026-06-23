@@ -44,3 +44,7 @@ Run:
 
 The jar lands in `build/libs/InfiniteFishingLine-1.0.0.jar`. You need JDK 21. The
 build pulls the Paper 1.21.11 dev bundle through paperweight-userdev.
+
+## License
+
+MIT. See the LICENSE file.
